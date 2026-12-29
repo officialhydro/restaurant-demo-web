@@ -21,7 +21,7 @@ Built with **React**, **Vite**, **TypeScript**, **Tailwind CSS**, **React Router
 - **QR Welcome & Feedback Flow:** Customers scanning printed table QR codes pointing to `/welcome?table=01` land directly on a focused mobile modal experience.
 - **10% Off Sign-Up Banner & Modal:** Name, phone number, and birthdate sign-up with validation and instant demo code (`WELCOME10`).
 - **Browsing-Only Menu:** No cart, checkout, payment, or table booking controls.
-- **Cloudflare Pages Ready:** Includes `public/_redirects` for SPA routing and `public/_headers` for security and asset caching.
+- **Cloudflare Ready:** Includes `wrangler.jsonc` with `assets.not_found_handling = "single-page-application"` and `public/_headers` for security and asset caching.
 
 ## Local Development
 
@@ -37,18 +37,17 @@ npm run build
 npm run preview
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers Static Assets / Pages)
 
-1. Push this repository to GitHub (already configured).
-2. In the **Cloudflare Dashboard**, go to **Workers & Pages → Create → Pages → Connect to Git**.
-3. Select the **`restaurant-demo-web`** repository.
-4. Use these build settings:
-   - **Framework preset:** `Vite`
+1. In the **Cloudflare Dashboard**, connect the **`officialhydro/restaurant-demo-web`** GitHub repository.
+2. Use these build settings:
+   - **Production branch:** `main`
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-5. Click **Save and Deploy**.
+   - **Deploy command (Workers):** `npx wrangler deploy`
+   - **Output directory (Pages):** `dist`
+3. Deploy.
 
-All client-side routes (`/menu`, `/about`, `/gallery`, `/contact`, `/welcome?table=01`) work automatically thanks to `public/_redirects`.
+SPA client-side routes (`/menu`, `/about`, `/gallery`, `/contact`, `/welcome?table=01`) are handled automatically via `not_found_handling: "single-page-application"` in `wrangler.jsonc` (no `/* /index.html 200` rule needed in `public/_redirects`, which triggers Cloudflare Workers error `100324`).
 
 ## Configuration
 
