@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="dark"] {
+  --bg-main: #101010;
+  --bg-secondary: #181818;
+  --bg-card: #202020;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1AA;
+  --accent: #E87932;
+  --accent-hover: #F08A47;
+  --accent-soft: rgba(232, 121, 50, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --glass-bg: rgba(24, 24, 24, 0.72);
+  --glass-bg-strong: rgba(20, 20, 20, 0.86);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.28);
+  --img-placeholder: #262626;
+}
+
+[data-theme="light"] {
+  --bg-main: #F7F7F5;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --text-primary: #171717;
+  --text-secondary: #737373;
+  --accent: #E87932;
+  --accent-hover: #D46722;
+  --accent-soft: rgba(232, 121, 50, 0.11);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-bg-strong: rgba(255, 255, 255, 0.92);
+  --glass-highlight: rgba(0, 0, 0, 0.03);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.05);
+  --img-placeholder: #ECECE8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.surface-main {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.surface-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.text-primary-theme {
+  color: var(--text-primary);
+}
+
+.text-secondary-theme {
+  color: var(--text-secondary);
+}
+
+.glass-bar {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-panel {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-hero-panel {
+  background-color: rgba(16, 16, 16, 0.56);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 8px 22px rgba(232, 121, 50, 0.30);
+}
+
+.btn-accent:active {
+  transform: scale(0.98);
+}
+
+.theme-transition {
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide native WebKit search clear button so only the custom button renders */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Smooth fade-in for page sections and filtered items */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  .theme-transition,
+  body {
+    transition: none;
+  }
+}
