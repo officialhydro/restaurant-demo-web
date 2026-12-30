@@ -16,6 +16,12 @@ export interface MenuCategory {
   expectedCount: number
 }
 
+export interface DishPackOption {
+  label: string
+  detail: string
+  price: number
+}
+
 export interface MenuItem {
   id: string
   name: string
@@ -27,6 +33,88 @@ export interface MenuItem {
   badge?: 'Bestseller' | 'Chef Special'
   isCombo?: boolean
   featured?: boolean
+  packs?: DishPackOption[]
+}
+
+function roundToNine(value: number): number {
+  const rounded = Math.round(value / 10) * 10 - 1
+  return Math.max(29, rounded)
+}
+
+export function getDishPacks(item: MenuItem): DishPackOption[] {
+  if (item.packs && item.packs.length > 0) return item.packs
+
+  const p = item.price
+  switch (item.category) {
+    case 'starters':
+      return [
+        { label: '2 Pieces', detail: 'Light tasting pack', price: roundToNine(p * 0.6) },
+        { label: '4 Pieces', detail: 'Regular sharing pack', price: p },
+        {
+          label: 'Combo Pack',
+          detail: '4 pcs + mint dip & soft drink',
+          price: roundToNine(p + 90),
+        },
+      ]
+    case 'indian-breads':
+      return [
+        { label: '1 Piece', detail: 'Fresh from the tandoor', price: p },
+        { label: '2 Pieces', detail: 'Best for one meal', price: roundToNine(p * 2 * 0.92) },
+        { label: '4 Pieces', detail: 'Family basket', price: roundToNine(p * 4 * 0.85) },
+      ]
+    case 'main-course':
+      return [
+        { label: 'Half Portion', detail: 'Serves 1', price: roundToNine(p * 0.65) },
+        { label: 'Full Portion', detail: 'Serves 2', price: p },
+        {
+          label: 'Combo Meal',
+          detail: 'Curry + 2 butter naan & raita',
+          price: roundToNine(p + 100),
+        },
+      ]
+    case 'rice-biryani':
+      return [
+        { label: 'Regular Pack', detail: 'Serves 1', price: p },
+        { label: 'Large Pack', detail: 'Serves 2 generously', price: roundToNine(p * 1.75) },
+        {
+          label: 'Combo Meal',
+          detail: 'With cool raita & fresh lime soda',
+          price: roundToNine(p + 80),
+        },
+      ]
+    case 'chinese':
+      return [
+        { label: 'Regular Pack', detail: 'Serves 1', price: p },
+        { label: 'Large Pack', detail: 'Serves 2', price: roundToNine(p * 1.7) },
+        {
+          label: 'Combo Pack',
+          detail: 'With 2 veg spring rolls & drink',
+          price: roundToNine(p + 110),
+        },
+      ]
+    case 'combos':
+      return [
+        { label: 'Single Combo', detail: 'Ideal for 1 person', price: p },
+        { label: 'Duo Pack', detail: 'Serves 2 comfortably', price: roundToNine(p * 1.85) },
+        {
+          label: 'Family Pack',
+          detail: 'Serves 4 with extra sides',
+          price: roundToNine(p * 3.2),
+        },
+      ]
+    case 'desserts':
+      return [
+        { label: '1 Piece', detail: 'Single serving', price: p },
+        { label: '2 Pieces', detail: 'Pack of 2', price: roundToNine(p * 1.85) },
+        { label: '4 Pieces', detail: 'Celebration box', price: roundToNine(p * 3.4) },
+      ]
+    case 'beverages':
+      return [
+        { label: 'Regular Glass', detail: '300 ml chilled', price: p },
+        { label: 'Large Glass', detail: '450 ml', price: roundToNine(p * 1.35) },
+        { label: 'Pack of 2', detail: 'Two regular drinks', price: roundToNine(p * 1.8) },
+      ]
+  }
 }
 
 export const menuCategories: MenuCategory[] = [

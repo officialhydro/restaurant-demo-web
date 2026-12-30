@@ -2,11 +2,17 @@ import { Search, SearchX, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CallButton } from '../components/CallButton'
+import { DishDetailModal } from '../components/DishDetailModal'
 import { FoodCard } from '../components/FoodCard'
 import { type ActiveCategoryFilter, MenuCategoryNav } from '../components/MenuCategoryNav'
 import { SeoHead } from '../components/SeoHead'
 import { WhatsAppButton } from '../components/WhatsAppButton'
-import { menuCategories, type MenuCategoryId, menuItems } from '../data/menuItems'
+import {
+  menuCategories,
+  type MenuCategoryId,
+  type MenuItem,
+  menuItems,
+} from '../data/menuItems'
 import { restaurantInfo } from '../data/restaurant'
 
 function isValidCategory(value: string | null): value is MenuCategoryId {
@@ -20,11 +26,18 @@ export function Menu() {
     ? paramCategory
     : 'all'
   const [searchQuery, setSearchQuery] = useState('')
+  const [pureVegOnly, setPureVegOnly] = useState(false)
+  const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null)
   const resultsTopRef = useRef<HTMLDivElement>(null)
+
+  const baseItems = useMemo(
+    () => (pureVegOnly ? menuItems.filter((item) => item.isVeg) : menuItems),
+    [pureVegOnly],
+  )
 
   const counts = useMemo(() => {
     const map: Record<ActiveCategoryFilter, number> = {
-      all: menuItems.length,
+      all: baseItems.length,
       starters: 0,
       'main-course': 0,
       'indian-breads': 0,
@@ -34,16 +47,16 @@ export function Menu() {
       desserts: 0,
       beverages: 0,
     }
-    for (const item of menuItems) {
+    for (const item of baseItems) {
       map[item.category] += 1
     }
     return map
-  }, [])
+  }, [baseItems])
 
   const trimmedQuery = searchQuery.trim().toLowerCase()
 
   const filteredItems = useMemo(() => {
-    return menuItems.filter((item) => {
+    return baseItems.filter((item) => {
       const matchesCategory = activeCategory === 'all' || item.category === activeCategory
       if (!matchesCategory) return false
       if (!trimmedQuery) return true
@@ -52,7 +65,7 @@ export function Menu() {
         item.description.toLowerCase().includes(trimmedQuery)
       )
     })
-  }, [activeCategory, trimmedQuery])
+  }, [baseItems, activeCategory, trimmedQuery])
 
   const handleSelectCategory = (category: ActiveCategoryFilter) => {
     const next = new URLSearchParams(searchParams)
@@ -73,16 +86,19 @@ export function Menu() {
   const handleClearSearch = () => setSearchQuery('')
   const handleResetFilters = () => {
     setSearchQuery('')
+    setPureVegOnly(false)
     handleSelectCategory('all')
   }
 
   const groupedCategories = useMemo(() => {
     if (activeCategory !== 'all' || trimmedQuery) return null
-    return menuCategories.map((cat) => ({
-      ...cat,
-      items: menuItems.filter((item) => item.category === cat.id),
-    }))
-  }, [activeCategory, trimmedQuery])
+    return menuCategories
+      .map((cat) => ({
+        ...cat,
+        items: baseItems.filter((item) => item.category === cat.id),
+      }))
+      .filter((cat) => cat.items.length > 0)
+  }, [activeCategory, trimmedQuery, baseItems])
 
   const selectedCategoryMeta =
     activeCategory === 'all'
@@ -97,35 +113,74 @@ export function Menu() {
       />
 
       <main className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6 sm:pt-5 lg:px-8">
-        <h1 className="sr-only">Our Menu — Maison Savior</h1>
-        {/* Compact Search Bar */}
-        <div className="relative w-full sm:max-w-md">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-secondary-theme"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search dishes or ingredients..."
-            aria-label="Search menu items by name or description"
-            className="theme-transition h-11 w-full rounded-full border border-subtle surface-card pr-10 pl-11 text-sm text-primary-theme placeholder:text-secondary-theme/80 focus:border-[#E87932] focus:outline-none focus:ring-2 focus:ring-[#E87932]/25"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={handleClearSearch}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-secondary-theme transition-colors hover:bg-[var(--glass-highlight)] hover:text-primary-theme"
+        <h1 className="sr-only">Maison Savior Digital Menu</h1>
+
+        {/* 1. Search Bar + Pure Veg Toggle */}
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <div className="relative w-full flex-1">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-secondary-theme"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search dishes or ingredients..."
+              aria-label="Search menu items by name or description"
+              className="theme-transition h-11 w-full rounded-full border border-subtle surface-card pr-10 pl-11 text-sm text-primary-theme placeholder:text-secondary-theme/80 focus:border-[#E87932] focus:outline-none focus:ring-2 focus:ring-[#E87932]/25"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={handleClearSearch}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-secondary-theme transition-colors hover:bg-[var(--glass-highlight)] hover:text-primary-theme"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={pureVegOnly}
+            aria-label="Toggle Veg items only"
+            onClick={() => setPureVegOnly((prev) => !prev)}
+            className={`theme-transition inline-flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 self-end rounded-full border px-3.5 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:self-auto sm:text-[13px] ${
+              pureVegOnly
+                ? 'border-emerald-500/60 bg-emerald-500/14 text-emerald-600 dark:text-emerald-400'
+                : 'border-subtle surface-card text-secondary-theme hover:border-emerald-500/40 hover:text-primary-theme'
+            }`}
+          >
+            <span
+              className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border border-emerald-500"
+              aria-hidden="true"
             >
-              <X className="h-4 w-4" />
-            </button>
-          )}
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            </span>
+            <span>Veg</span>
+            <span
+              aria-hidden="true"
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
+                pureVegOnly ? 'bg-emerald-500' : 'bg-black/20 dark:bg-white/20'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform duration-200 ${
+                  pureVegOnly ? 'translate-x-[18px]' : 'translate-x-[3px]'
+                }`}
+              />
+            </span>
+          </button>
         </div>
 
-        {/* Sticky Category Filter Bar */}
-        <div ref={resultsTopRef} className="sticky top-[74px] z-30 mt-3 -mx-4 px-4 py-1.5 sm:mx-0 sm:px-0">
+        {/* 3. Sticky Category Filter Bar */}
+        <div
+          ref={resultsTopRef}
+          className="sticky top-[74px] z-30 mt-3 -mx-4 px-4 py-1.5 sm:mx-0 sm:px-0"
+        >
           <div className="glass-bar rounded-2xl p-1.5 sm:rounded-3xl xl:rounded-full">
             <MenuCategoryNav
               categories={menuCategories}
@@ -136,7 +191,7 @@ export function Menu() {
           </div>
         </div>
 
-        {/* Empty State */}
+        {/* 4. Menu Items (Empty State / Grouped / Filtered) */}
         {filteredItems.length === 0 ? (
           <section className="surface-card mt-6 flex flex-col items-center justify-center rounded-3xl px-6 py-14 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E87932]/14 text-[#E87932]">
@@ -146,9 +201,11 @@ export function Menu() {
               No matching dishes found
             </h2>
             <p className="mt-1.5 max-w-md text-sm text-secondary-theme">
-              We couldn’t find anything matching “{searchQuery.trim()}”
-              {selectedCategoryMeta ? ` in ${selectedCategoryMeta.label}` : ''}. Try another dish
-              name or explore all categories.
+              {pureVegOnly
+                ? 'No veg dishes matched your current filter.'
+                : `We couldn’t find anything matching “${searchQuery.trim()}”${
+                    selectedCategoryMeta ? ` in ${selectedCategoryMeta.label}` : ''
+                  }.`}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               {searchQuery && (
@@ -165,65 +222,51 @@ export function Menu() {
                 onClick={handleResetFilters}
                 className="theme-transition cursor-pointer rounded-full border border-subtle surface-card px-5 py-2 text-sm font-medium text-primary-theme hover:border-[#E87932]/50 hover:text-[#E87932]"
               >
-                Show All 60 Items
+                Show All Items
               </button>
             </div>
           </section>
         ) : groupedCategories ? (
-          /* Grouped All Categories View */
-          <div className="mt-5 space-y-8">
+          <div className="mt-5 space-y-7">
             {groupedCategories.map((cat) => (
               <section key={cat.id} id={`category-${cat.id}`} className="scroll-mt-32">
-                <div className="mb-3.5 flex flex-col items-start justify-between gap-1.5 border-b border-subtle pb-2.5 sm:flex-row sm:items-end">
-                  <div>
-                    <h2 className="font-display text-xl font-bold text-primary-theme sm:text-2xl">
-                      {cat.label}
-                    </h2>
-                    <p className="mt-0.5 text-xs text-secondary-theme sm:text-sm">{cat.description}</p>
-                  </div>
+                <div className="mb-3 flex items-center justify-between gap-2 border-b border-subtle pb-2">
+                  <h2 className="font-display text-lg font-bold text-primary-theme sm:text-xl">
+                    {cat.label}
+                  </h2>
                   <span className="shrink-0 rounded-full border border-subtle px-2.5 py-0.5 text-[11px] font-semibold text-secondary-theme">
                     {cat.items.length} items
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:gap-3.5">
                   {cat.items.map((item) => (
-                    <FoodCard key={item.id} item={item} compactMobile />
+                    <FoodCard key={item.id} item={item} menuRow onSelect={setSelectedDish} />
                   ))}
                 </div>
               </section>
             ))}
           </div>
         ) : (
-          /* Filtered Category or Search Results View */
           <section className="mt-5 animate-fade-up">
-            <div className="mb-3.5 flex flex-col items-start justify-between gap-1.5 border-b border-subtle pb-2.5 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="font-display text-xl font-bold text-primary-theme sm:text-2xl">
-                  {selectedCategoryMeta ? selectedCategoryMeta.label : 'Search Results'}
-                </h2>
-                <p className="mt-0.5 text-xs text-secondary-theme sm:text-sm">
-                  {trimmedQuery
-                    ? `Matches for “${searchQuery.trim()}” across ${
-                        selectedCategoryMeta ? selectedCategoryMeta.label : 'all categories'
-                      }.`
-                    : selectedCategoryMeta?.description}
-                </p>
-              </div>
-              {(trimmedQuery || activeCategory !== 'all') && (
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-subtle pb-2">
+              <h2 className="font-display text-lg font-bold text-primary-theme sm:text-xl">
+                {selectedCategoryMeta ? selectedCategoryMeta.label : 'Search Results'}
+              </h2>
+              {(trimmedQuery || activeCategory !== 'all' || pureVegOnly) && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
                   className="cursor-pointer text-xs font-semibold text-[#E87932] hover:underline"
                 >
-                  View all categories
+                  Reset filters
                 </button>
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:gap-3.5">
               {filteredItems.map((item) => (
-                <FoodCard key={item.id} item={item} compactMobile />
+                <FoodCard key={item.id} item={item} menuRow onSelect={setSelectedDish} />
               ))}
             </div>
           </section>
@@ -246,6 +289,15 @@ export function Menu() {
           </div>
         </section>
       </main>
+
+      {/* Dish Detail Popup Modal */}
+      {selectedDish && (
+        <DishDetailModal
+          key={selectedDish.id}
+          item={selectedDish}
+          onClose={() => setSelectedDish(null)}
+        />
+      )}
     </>
   )
 }

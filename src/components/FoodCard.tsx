@@ -4,20 +4,27 @@ import { FALLBACK_FOOD_IMAGE, formatINR } from '../data/restaurant'
 
 interface FoodCardProps {
   item: MenuItem
-  compactMobile?: boolean
+  menuRow?: boolean
+  onSelect?: (item: MenuItem) => void
 }
 
-export function FoodCard({ item, compactMobile = false }: FoodCardProps) {
+export function FoodCard({ item, menuRow = false, onSelect }: FoodCardProps) {
   const [imgSrc, setImgSrc] = useState(item.image)
 
-  if (compactMobile) {
+  // Compact horizontal card used on /menu: left image, name & veg dot, right price (no description)
+  if (menuRow) {
     return (
-      <article className="surface-card theme-transition group flex h-full flex-row items-stretch overflow-hidden rounded-2xl transition-transform duration-200 hover:-translate-y-0.5 sm:flex-col">
-        {/* Compact square thumbnail on mobile, 4:3 header image on tablet/desktop */}
-        <div className="relative m-2.5 h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[var(--img-placeholder)] sm:m-0 sm:aspect-[4/3] sm:h-auto sm:w-full sm:rounded-none">
+      <button
+        type="button"
+        onClick={() => onSelect?.(item)}
+        aria-label={`View details for ${item.name}, ${formatINR(item.price)}`}
+        className="surface-card theme-transition group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl p-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E87932]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E87932] sm:gap-4 sm:p-3"
+      >
+        {/* Left: Dish Image */}
+        <div className="relative h-[74px] w-[74px] shrink-0 overflow-hidden rounded-xl bg-[var(--img-placeholder)] sm:h-[82px] sm:w-[82px]">
           <img
             src={imgSrc}
-            alt={`${item.name} — ${item.isVeg ? 'vegetarian' : 'non-vegetarian'} dish at Maison Savior`}
+            alt={item.name}
             loading="lazy"
             decoding="async"
             onError={() => {
@@ -25,59 +32,15 @@ export function FoodCard({ item, compactMobile = false }: FoodCardProps) {
             }}
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
-
-          {/* Top badges on tablet/desktop */}
-          <div className="pointer-events-none absolute top-2.5 left-2.5 hidden flex-wrap items-center gap-1 sm:flex">
-            {item.isCombo && (
-              <span className="rounded-full bg-[#E87932] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-                Combo
-              </span>
-            )}
-            {item.badge && (
-              <span className="rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">
-                {item.badge}
-              </span>
-            )}
-          </div>
         </div>
 
-        {/* Content */}
-        <div className="flex min-w-0 flex-1 flex-col justify-between py-2.5 pr-3 pl-0.5 sm:p-4">
-          <div>
-            {/* Inline badges on mobile only */}
-            {(item.isCombo || item.badge) && (
-              <div className="mb-1 flex flex-wrap items-center gap-1 sm:hidden">
-                {item.isCombo && (
-                  <span className="rounded-full bg-[#E87932] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                    Combo
-                  </span>
-                )}
-                {item.badge && (
-                  <span className="rounded-full border border-subtle bg-[var(--glass-highlight)] px-2 py-0.5 text-[9px] font-semibold text-secondary-theme">
-                    {item.badge}
-                  </span>
-                )}
-              </div>
-            )}
+        {/* Center: Larger responsive name first, then Veg/Non-Veg below */}
+        <div className="min-w-0 flex-1">
+          <h3 className="line-clamp-2 font-display text-[16px] font-semibold leading-snug text-primary-theme sm:text-[17px]">
+            {item.name}
+          </h3>
 
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="font-display text-[15px] font-semibold leading-snug text-primary-theme sm:text-[16px]">
-                {item.name}
-              </h3>
-              <span
-                className="mt-0.5 shrink-0 font-display text-[14px] font-bold text-[#E87932] sm:text-[15px]"
-                aria-label={`Price ${formatINR(item.price)}`}
-              >
-                {formatINR(item.price)}
-              </span>
-            </div>
-
-            <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-secondary-theme sm:mt-1.5 sm:text-[13px] sm:leading-relaxed">
-              {item.description}
-            </p>
-          </div>
-
-          <div className="mt-2 flex items-center gap-1.5 sm:mt-3">
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <span
               className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border ${
                 item.isVeg ? 'border-emerald-500' : 'border-rose-500'
@@ -91,7 +54,7 @@ export function FoodCard({ item, compactMobile = false }: FoodCardProps) {
               />
             </span>
             <span
-              className={`text-[10px] font-semibold uppercase tracking-wider sm:text-[11px] ${
+              className={`text-[10px] font-semibold uppercase tracking-wider ${
                 item.isVeg
                   ? 'text-emerald-600 dark:text-emerald-400'
                   : 'text-rose-600 dark:text-rose-400'
@@ -99,12 +62,26 @@ export function FoodCard({ item, compactMobile = false }: FoodCardProps) {
             >
               {item.isVeg ? 'Veg' : 'Non-Veg'}
             </span>
+            {item.isCombo && (
+              <span className="rounded-full bg-[#E87932] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                Combo
+              </span>
+            )}
           </div>
         </div>
-      </article>
+
+        {/* Right: Price */}
+        <span
+          className="shrink-0 pr-1 font-display text-[15px] font-bold text-[#E87932] sm:pr-2 sm:text-[16px]"
+          aria-hidden="true"
+        >
+          {formatINR(item.price)}
+        </span>
+      </button>
     )
   }
 
+  // Standard card used on Home Popular Dishes
   return (
     <article className="surface-card theme-transition group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-200 hover:-translate-y-0.5">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--img-placeholder)] sm:aspect-[4/3]">
@@ -119,23 +96,18 @@ export function FoodCard({ item, compactMobile = false }: FoodCardProps) {
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
-        <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
-          {item.isCombo && (
+        {item.isCombo && (
+          <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
             <span className="rounded-full bg-[#E87932] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
               Combo
             </span>
-          )}
-          {item.badge && (
-            <span className="rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">
-              {item.badge}
-            </span>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-[15px] font-semibold leading-snug text-primary-theme sm:text-[16px]">
+          <h3 className="font-display text-[16px] font-semibold leading-snug text-primary-theme sm:text-[17px]">
             {item.name}
           </h3>
           <span
