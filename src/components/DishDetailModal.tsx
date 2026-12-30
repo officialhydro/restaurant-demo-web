@@ -134,10 +134,6 @@ export function DishDetailModal({ item, onClose }: DishDetailModalProps) {
                 </div>
               ))}
             </div>
-
-            <p className="mt-3 text-[11px] text-secondary-theme">
-              Demo menu pricing · Browse-only digital menu
-            </p>
           </div>
         </div>
       </div>

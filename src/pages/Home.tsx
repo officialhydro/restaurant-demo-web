@@ -1,18 +1,21 @@
 import { ArrowRight, Navigation, Star } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import heroSpreadImg from '../assets/images/hero-spread.jpg'
-import { FoodCard } from '../components/FoodCard'
+import { DishDetailModal } from '../components/DishDetailModal'
 import { MapSection } from '../components/MapSection'
+import { PopularDishesCarousel } from '../components/PopularDishesCarousel'
 import { ReviewCarousel } from '../components/ReviewCarousel'
 import { SeoHead } from '../components/SeoHead'
 import { SubscribeBanner } from '../components/SubscribeBanner'
 import { galleryItems } from '../data/gallery'
-import { featuredDishes } from '../data/menuItems'
+import { featuredDishes, type MenuItem } from '../data/menuItems'
 import { INTERIOR_IMAGES, restaurantInfo } from '../data/restaurant'
 import { demoReviews } from '../data/reviews'
 
 export function Home() {
   const previewGallery = galleryItems.slice(0, 6)
+  const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null)
 
   return (
     <>
@@ -80,9 +83,7 @@ export function Home() {
                           {restaurantInfo.demoRating.score}/{restaurantInfo.demoRating.outOf}{' '}
                           <span className="font-normal text-zinc-300">Rating</span>
                         </p>
-                        <p className="text-[11px] text-zinc-300">
-                          Demo Google rating (sample data)
-                        </p>
+                        <p className="text-[11px] text-zinc-300">Guest rating</p>
                       </div>
                     </div>
 
@@ -92,7 +93,7 @@ export function Home() {
                       <p className="text-sm font-bold leading-tight">
                         {restaurantInfo.demoRating.reviewCount} Reviews
                       </p>
-                      <p className="text-[11px] text-zinc-300">Demo customer count</p>
+                      <p className="text-[11px] text-zinc-300">Happy guests</p>
                     </div>
                   </div>
                 </div>
@@ -101,7 +102,7 @@ export function Home() {
           </div>
         </section>
 
-        {/* Popular Dishes Section */}
+        {/* Popular Dishes Section — Scrollable & Clickable Cards */}
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E87932]">
@@ -112,20 +113,11 @@ export function Home() {
             </h2>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredDishes.map((dish) => (
-              <FoodCard key={dish.id} item={dish} />
-            ))}
-          </div>
-
-          <div className="mt-6 text-center">
-            <Link
-              to="/menu"
-              className="btn-accent inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold sm:w-auto"
-            >
-              <span>View Full Menu</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+          <div className="mt-5">
+            <PopularDishesCarousel
+              dishes={featuredDishes}
+              onSelectDish={setSelectedDish}
+            />
           </div>
         </section>
 
@@ -226,21 +218,17 @@ export function Home() {
           </div>
         </section>
 
-        {/* Demo Reviews Section — Interactive Right-to-Left Carousel */}
+        {/* Guest Reviews Section — Interactive Right-to-Left Carousel */}
         <section className="theme-transition overflow-x-clip border-y border-subtle surface-secondary py-10 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E87932]/30 bg-[#E87932]/12 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#E87932]">
-                  Demo Testimonials · Sample Data
-                </span>
-                <h2 className="mt-2 font-display text-2xl font-bold text-primary-theme sm:text-3xl">
-                  Guest Reviews Preview
-                </h2>
-                <p className="mt-1 max-w-2xl text-sm text-secondary-theme">
-                  The rating and testimonials below are fictional demonstration entries showing how
-                  Google reviews appear on a restaurant website — they are not genuine Google reviews.
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E87932]">
+                  Testimonials
                 </p>
+                <h2 className="mt-1 font-display text-2xl font-bold text-primary-theme sm:text-3xl">
+                  Guest Reviews
+                </h2>
               </div>
 
               <div className="surface-card flex items-center gap-3.5 rounded-2xl px-4 py-3">
@@ -262,7 +250,7 @@ export function Home() {
                   <p className="text-sm font-bold text-primary-theme">
                     {restaurantInfo.demoRating.reviewCount} reviews
                   </p>
-                  <p className="text-[11px] text-secondary-theme">Fictional demo data</p>
+                  <p className="text-[11px] text-secondary-theme">From happy diners</p>
                 </div>
               </div>
             </div>
@@ -287,6 +275,15 @@ export function Home() {
           <MapSection compact />
         </section>
       </main>
+
+      {/* Dish Detail Popup Modal */}
+      {selectedDish && (
+        <DishDetailModal
+          key={selectedDish.id}
+          item={selectedDish}
+          onClose={() => setSelectedDish(null)}
+        />
+      )}
     </>
   )
 }

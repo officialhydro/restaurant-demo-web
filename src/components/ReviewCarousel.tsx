@@ -141,7 +141,7 @@ export function ReviewCarousel({ reviews }: ReviewCarouselProps) {
         className={`no-scrollbar flex select-none gap-4 overflow-x-auto px-1 py-1 touch-pan-y ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
-        aria-label="Customer demo reviews carousel"
+        aria-label="Guest reviews carousel"
       >
         {loopedReviews.map((review, index) => (
           <div

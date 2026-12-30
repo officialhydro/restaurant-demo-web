@@ -1,6 +1,5 @@
 import {
   Clock,
-  Info,
   Mail,
   MapPin,
   MessageCircle,
@@ -19,7 +18,7 @@ export function Contact() {
     <>
       <SeoHead
         title="Contact Us | Maison Savior Kolkata"
-        description="Get in touch with Maison Savior (demo restaurant in Salt Lake, Kolkata). Phone, WhatsApp, email, opening hours, and directions."
+        description="Get in touch with Maison Savior in Salt Lake, Kolkata. Phone, WhatsApp, email, opening hours, and directions."
       />
 
       <main className="mx-auto max-w-7xl px-4 pt-5 pb-6 sm:px-6 sm:pt-7 lg:px-8">
@@ -37,25 +36,14 @@ export function Contact() {
           </p>
         </section>
 
-        {/* Clear Demonstration Notice */}
-        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#E87932]/30 bg-[#E87932]/10 p-3.5 text-sm text-primary-theme">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#E87932]" />
-          <p>
-            <strong className="font-semibold">Demonstration details:</strong> Maison Savior is a
-            fictional restaurant showcase. The phone number, WhatsApp number, email address, and
-            Salt Lake, Kolkata location shown on this page are sample demo details and do not belong
-            to a real business.
-          </p>
-        </div>
-
         {/* Contact Cards Grid */}
-        <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Phone */}
           <div className="surface-card theme-transition flex flex-col rounded-2xl p-5">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E87932]/14 text-[#E87932]">
               <Phone className="h-5 w-5" />
             </span>
-            <h2 className="mt-3.5 font-display text-base font-bold text-primary-theme">Phone (Demo)</h2>
+            <h2 className="mt-3.5 font-display text-base font-bold text-primary-theme">Phone</h2>
             <a
               href={restaurantInfo.phoneHref}
               className="mt-1 text-sm font-medium text-secondary-theme transition-colors hover:text-[#E87932]"
@@ -72,9 +60,7 @@ export function Contact() {
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E87932]/14 text-[#E87932]">
               <MessageCircle className="h-5 w-5" />
             </span>
-            <h2 className="mt-3.5 font-display text-base font-bold text-primary-theme">
-              WhatsApp (Demo)
-            </h2>
+            <h2 className="mt-3.5 font-display text-base font-bold text-primary-theme">WhatsApp</h2>
             <a
               href={getWhatsAppUrl()}
               target="_blank"
@@ -93,7 +79,7 @@ export function Contact() {
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E87932]/14 text-[#E87932]">
               <Mail className="h-5 w-5" />
             </span>
-            <h2 className="mt-3.5 font-display text-base font-bold text-primary-theme">Email (Demo)</h2>
+            <h2 className="mt-3.5 font-display text-base font-bold text-primary-theme">Email</h2>
             <a
               href={`mailto:${restaurantInfo.email}`}
               className="mt-1 break-all text-sm font-medium text-secondary-theme transition-colors hover:text-[#E87932]"
@@ -146,7 +132,7 @@ export function Contact() {
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#E87932]" />
             <div>
               <h2 className="font-display text-lg font-bold text-primary-theme">
-                Follow Maison Savior (Demo Social Links)
+                Follow Maison Savior
               </h2>
               <p className="mt-1 text-sm text-secondary-theme">
                 Connect with us for seasonal dishes, new combos, and kitchen updates.

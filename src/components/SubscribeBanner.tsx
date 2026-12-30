@@ -116,8 +116,7 @@ export function SubscribeBanner() {
                         You’re in, {submitted.name.split(' ')[0]}!
                       </h3>
                       <p className="mt-0.5 text-sm text-secondary-theme">
-                        Use code below to claim your 10% discount. (Demo submission stored locally
-                        only.)
+                        Use the code below to claim your 10% discount on your visit.
                       </p>
                     </div>
                   </div>
@@ -240,10 +239,7 @@ export function SubscribeBanner() {
                   </p>
                 )}
 
-                <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-[11px] text-secondary-theme">
-                    Demo offer form — details stay on this device only.
-                  </p>
+                <div className="flex justify-end pt-1">
                   <button
                     type="submit"
                     className="btn-accent inline-flex h-11 w-full shrink-0 cursor-pointer items-center justify-center rounded-full px-7 text-sm font-bold sm:w-auto"

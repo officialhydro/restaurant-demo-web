@@ -146,7 +146,7 @@ export function SubscribeModal({ tableNumber, onBack, onClose }: SubscribeModalP
             You’re in, {submitted.name.split(' ')[0]}!
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-secondary-theme sm:text-sm">
-            Use this demo code to claim 10% off on your visit.
+            Use this code to claim 10% off on your visit.
           </p>
 
           <button
@@ -270,10 +270,6 @@ export function SubscribeModal({ tableNumber, onBack, onClose }: SubscribeModalP
           >
             Subscribe
           </button>
-
-          <p className="text-center text-[11px] text-secondary-theme">
-            Demo offer form — details stay on this device only.
-          </p>
         </form>
       )}
 

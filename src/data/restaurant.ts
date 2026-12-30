@@ -33,11 +33,11 @@ export const restaurantInfo = {
   shortDescription:
     'A welcoming neighborhood restaurant in Salt Lake, Kolkata serving freshly prepared Indian, Indo-Chinese, and everyday comfort dishes.',
   address: {
-    line1: 'Maison Savior Demo Restaurant',
+    line1: 'Maison Savior Restaurant',
     line2: 'Sector V, Salt Lake, Kolkata',
     line3: 'West Bengal 700091, India',
     short: 'Salt Lake, Kolkata, West Bengal',
-    full: 'Maison Savior Demo Restaurant, Sector V, Salt Lake, Kolkata, West Bengal 700091, India',
+    full: 'Maison Savior Restaurant, Sector V, Salt Lake, Kolkata, West Bengal 700091, India',
   },
   phoneDisplay: '+91 98765 43210',
   phoneHref: 'tel:+919876543210',
@@ -53,18 +53,18 @@ export const restaurantInfo = {
     score: '4.8',
     outOf: '5',
     reviewCount: '620+',
-    label: 'Demo rating · Sample data',
+    label: 'Guest rating',
   },
   maps: {
     directionsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Maison+Savior+Demo+Restaurant+Salt+Lake+Kolkata',
+      'https://www.google.com/maps/search/?api=1&query=Maison+Savior+Restaurant+Salt+Lake+Kolkata',
     embedUrl:
       'https://maps.google.com/maps?q=Salt%20Lake%20Sector%20V%20Kolkata%20West%20Bengal%20India&t=&z=14&ie=UTF8&iwloc=&output=embed',
-    note: 'Fictional demonstration location in Salt Lake, Kolkata.',
+    note: 'Conveniently located in Sector V, Salt Lake, Kolkata.',
   },
   social: [
-    { name: 'Instagram', handle: '@maisonsavior.demo', url: 'https://instagram.com' },
-    { name: 'Facebook', handle: 'Maison Savior Demo', url: 'https://facebook.com' },
+    { name: 'Instagram', handle: '@maisonsavior', url: 'https://instagram.com' },
+    { name: 'Facebook', handle: 'Maison Savior', url: 'https://facebook.com' },
     { name: 'YouTube', handle: 'Maison Savior Kitchen', url: 'https://youtube.com' },
   ],
 }

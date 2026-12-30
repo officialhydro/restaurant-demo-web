@@ -42,7 +42,7 @@ export function Navbar() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-[#E87932]" />
-                <span>{restaurantInfo.address.short} (Demo)</span>
+                <span>{restaurantInfo.address.short}</span>
               </span>
               <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <Clock className="h-3.5 w-3.5 text-[#E87932]" />
@@ -64,7 +64,7 @@ export function Navbar() {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${s.name} (demo link)`}
+                    aria-label={s.name}
                     className="rounded-md p-1 text-secondary-theme transition-colors hover:text-[#E87932]"
                   >
                     <SocialIcon name={s.name} className="h-3.5 w-3.5" />

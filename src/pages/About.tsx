@@ -72,9 +72,8 @@ export function About() {
                 Built for everyday dining and shared memories.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-secondary-theme sm:text-[15px]">
-                Maison Savior is a fictional casual multi-cuisine restaurant in Salt Lake, Kolkata,
-                created to feel like the kind of local spot everyone keeps in their regular
-                rotation. Our menu brings together comforting North Indian curries, classic Kolkata
+                Maison Savior is a casual multi-cuisine restaurant in Salt Lake, Kolkata, created to
+                feel like the kind of local spot everyone keeps in their regular rotation. Our menu brings together comforting North Indian curries, classic Kolkata
                 biryani, freshly baked tandoor breads, and smoky Indo-Chinese favorites.
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-secondary-theme sm:text-[15px]">

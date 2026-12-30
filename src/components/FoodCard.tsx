@@ -11,22 +11,23 @@ interface FoodCardProps {
 export function FoodCard({ item, menuRow = false, onSelect }: FoodCardProps) {
   const [imgSrc, setImgSrc] = useState(item.image)
 
-  // Compact horizontal card used on /menu: left image, name & veg dot, right price (no description)
+  // Compact horizontal card used on /menu: left image, larger name & veg/non-veg below, right price
   if (menuRow) {
     return (
       <button
         type="button"
         onClick={() => onSelect?.(item)}
         aria-label={`View details for ${item.name}, ${formatINR(item.price)}`}
-        className="surface-card theme-transition group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl p-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E87932]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E87932] sm:gap-4 sm:p-3"
+        className="surface-card theme-transition group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E87932]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E87932] sm:gap-4 sm:p-3.5"
       >
-        {/* Left: Dish Image */}
-        <div className="relative h-[74px] w-[74px] shrink-0 overflow-hidden rounded-xl bg-[var(--img-placeholder)] sm:h-[82px] sm:w-[82px]">
+        {/* Left: Medium Dish Image */}
+        <div className="relative h-[92px] w-[92px] shrink-0 overflow-hidden rounded-xl bg-[var(--img-placeholder)] sm:h-[104px] sm:w-[104px]">
           <img
             src={imgSrc}
             alt={item.name}
             loading="lazy"
             decoding="async"
+            draggable={false}
             onError={() => {
               if (imgSrc !== FALLBACK_FOOD_IMAGE) setImgSrc(FALLBACK_FOOD_IMAGE)
             }}
@@ -36,7 +37,7 @@ export function FoodCard({ item, menuRow = false, onSelect }: FoodCardProps) {
 
         {/* Center: Larger responsive name first, then Veg/Non-Veg below */}
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 font-display text-[16px] font-semibold leading-snug text-primary-theme sm:text-[17px]">
+          <h3 className="line-clamp-2 font-display text-[18px] font-bold leading-snug text-primary-theme sm:text-[19px]">
             {item.name}
           </h3>
 
@@ -72,7 +73,7 @@ export function FoodCard({ item, menuRow = false, onSelect }: FoodCardProps) {
 
         {/* Right: Price */}
         <span
-          className="shrink-0 pr-1 font-display text-[15px] font-bold text-[#E87932] sm:pr-2 sm:text-[16px]"
+          className="shrink-0 pr-1 font-display text-[16px] font-bold text-[#E87932] sm:pr-2 sm:text-[17px]"
           aria-hidden="true"
         >
           {formatINR(item.price)}
@@ -81,15 +82,21 @@ export function FoodCard({ item, menuRow = false, onSelect }: FoodCardProps) {
     )
   }
 
-  // Standard card used on Home Popular Dishes
+  // Standard card used on Home Popular Dishes (clickable to open Dish Detail Modal)
   return (
-    <article className="surface-card theme-transition group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-200 hover:-translate-y-0.5">
+    <button
+      type="button"
+      onClick={() => onSelect?.(item)}
+      aria-label={`View details for ${item.name}, ${formatINR(item.price)}`}
+      className="surface-card theme-transition group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E87932]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E87932]"
+    >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--img-placeholder)] sm:aspect-[4/3]">
         <img
           src={imgSrc}
-          alt={`${item.name} — ${item.isVeg ? 'vegetarian' : 'non-vegetarian'} dish at Maison Savior`}
+          alt={`${item.name} — ${item.isVeg ? 'veg' : 'non-veg'} dish at Maison Savior`}
           loading="lazy"
           decoding="async"
+          draggable={false}
           onError={() => {
             if (imgSrc !== FALLBACK_FOOD_IMAGE) setImgSrc(FALLBACK_FOOD_IMAGE)
           }}
@@ -146,6 +153,6 @@ export function FoodCard({ item, menuRow = false, onSelect }: FoodCardProps) {
           </span>
         </div>
       </div>
-    </article>
+    </button>
   )
 }

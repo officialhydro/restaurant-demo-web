@@ -172,14 +172,7 @@ export function FeedbackModal({ tableNumber, onBack, onClose }: FeedbackModalPro
       {showReviewNotice && !hasGoogleReviewUrl && (
         <div className="mt-3 flex items-start gap-2 rounded-2xl border border-[#E87932]/30 bg-[#E87932]/10 p-3 text-xs leading-relaxed text-primary-theme">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#E87932]" />
-          <p>
-            The Google review link is intentionally left unconfigured for this demo. Set{' '}
-            <code className="rounded bg-black/15 px-1 py-0.5 font-mono text-[11px] dark:bg-white/10">
-              GOOGLE_REVIEW_URL
-            </code>{' '}
-            in <code className="font-mono text-[11px]">src/data/restaurant.ts</code> to enable this
-            restaurant’s genuine Google review page.
-          </p>
+          <p>The Google review link is not configured yet.</p>
         </div>
       )}
 

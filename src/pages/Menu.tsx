@@ -115,27 +115,27 @@ export function Menu() {
       <main className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6 sm:pt-5 lg:px-8">
         <h1 className="sr-only">Maison Savior Digital Menu</h1>
 
-        {/* 1. Search Bar + Pure Veg Toggle */}
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <div className="relative w-full flex-1">
+        {/* 1. Search Bar + Veg Toggle Side-by-Side */}
+        <div className="flex flex-row items-center gap-2 sm:gap-3">
+          <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-secondary-theme"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-secondary-theme sm:left-4"
               aria-hidden="true"
             />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search dishes or ingredients..."
+              placeholder="Search dishes..."
               aria-label="Search menu items by name or description"
-              className="theme-transition h-11 w-full rounded-full border border-subtle surface-card pr-10 pl-11 text-sm text-primary-theme placeholder:text-secondary-theme/80 focus:border-[#E87932] focus:outline-none focus:ring-2 focus:ring-[#E87932]/25"
+              className="theme-transition h-11 w-full rounded-full border border-subtle surface-card pr-9 pl-10 text-sm text-primary-theme placeholder:text-secondary-theme/80 focus:border-[#E87932] focus:outline-none focus:ring-2 focus:ring-[#E87932]/25 sm:pr-10 sm:pl-11"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={handleClearSearch}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-secondary-theme transition-colors hover:bg-[var(--glass-highlight)] hover:text-primary-theme"
+                className="absolute top-1/2 right-1.5 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-secondary-theme transition-colors hover:bg-[var(--glass-highlight)] hover:text-primary-theme sm:right-2"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -148,7 +148,7 @@ export function Menu() {
             aria-checked={pureVegOnly}
             aria-label="Toggle Veg items only"
             onClick={() => setPureVegOnly((prev) => !prev)}
-            className={`theme-transition inline-flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 self-end rounded-full border px-3.5 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:self-auto sm:text-[13px] ${
+            className={`theme-transition inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:gap-2 sm:px-3.5 sm:text-[13px] ${
               pureVegOnly
                 ? 'border-emerald-500/60 bg-emerald-500/14 text-emerald-600 dark:text-emerald-400'
                 : 'border-subtle surface-card text-secondary-theme hover:border-emerald-500/40 hover:text-primary-theme'
@@ -279,7 +279,7 @@ export function Menu() {
               Have a question about a dish?
             </h2>
             <p className="mt-1 text-sm text-secondary-theme">
-              Ask about spice levels, vegetarian options, or today’s specials. Demo contact:{' '}
+              Ask about spice levels, veg options, or today’s specials. Call us at{' '}
               {restaurantInfo.phoneDisplay}.
             </p>
           </div>
