@@ -1,19 +1,17 @@
-import { Search, SearchX, X } from 'lucide-react'
+import { Search, SearchX, Star, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { CallButton } from '../components/CallButton'
 import { DishDetailModal } from '../components/DishDetailModal'
 import { FoodCard } from '../components/FoodCard'
 import { type ActiveCategoryFilter, MenuCategoryNav } from '../components/MenuCategoryNav'
 import { SeoHead } from '../components/SeoHead'
-import { WhatsAppButton } from '../components/WhatsAppButton'
 import {
   menuCategories,
   type MenuCategoryId,
   type MenuItem,
   menuItems,
 } from '../data/menuItems'
-import { restaurantInfo } from '../data/restaurant'
+import { GOOGLE_REVIEW_URL } from '../data/restaurant'
 
 function isValidCategory(value: string | null): value is MenuCategoryId {
   return menuCategories.some((cat) => cat.id === value)
@@ -272,21 +270,25 @@ export function Menu() {
           </section>
         )}
 
-        {/* Bottom Contact Strip */}
+        {/* Bottom Google Review CTA */}
         <section className="surface-card theme-transition mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-5 sm:p-6 lg:flex-row lg:items-center">
           <div>
             <h2 className="font-display text-lg font-bold text-primary-theme sm:text-xl">
-              Have a question about a dish?
+              Enjoyed your meal?
             </h2>
             <p className="mt-1 text-sm text-secondary-theme">
-              Ask about spice levels, veg options, or today’s specials. Call us at{' '}
-              {restaurantInfo.phoneDisplay}.
+              Could you take a moment to leave us a review on Google? It helps us a lot.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <WhatsAppButton label="WhatsApp Us" variant="primary" size="md" />
-            <CallButton label="Call Restaurant" variant="outline" size="md" />
-          </div>
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-accent inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold sm:w-auto"
+          >
+            <Star className="h-4 w-4 fill-current" />
+            <span>Leave a Review</span>
+          </a>
         </section>
       </main>
 

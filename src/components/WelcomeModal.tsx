@@ -1,17 +1,15 @@
-import { ArrowRight, BookOpen, Gift, Star, UtensilsCrossed, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Gift, UtensilsCrossed, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { restaurantInfo } from '../data/restaurant'
 
 interface WelcomeModalProps {
   tableNumber: string | null
-  onOpenFeedback: () => void
   onOpenSubscribe: () => void
   onClose?: () => void
 }
 
 export function WelcomeModal({
   tableNumber,
-  onOpenFeedback,
   onOpenSubscribe,
   onClose,
 }: WelcomeModalProps) {
@@ -79,28 +77,7 @@ export function WelcomeModal({
           </span>
         </Link>
 
-        {/* Option 2: Give Feedback */}
-        <button
-          type="button"
-          onClick={onOpenFeedback}
-          className="surface-card theme-transition group flex w-full cursor-pointer flex-col gap-3 rounded-2xl p-4 text-left hover:border-[#E87932]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E87932] sm:flex-row sm:items-center sm:justify-between sm:p-5"
-        >
-          <div className="flex items-center gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E87932]/14 text-[#E87932]">
-              <Star className="h-5 w-5" />
-            </span>
-            <h2 className="font-display text-[15px] font-bold tracking-tight text-primary-theme sm:text-base">
-              Give Feedback
-            </h2>
-          </div>
-
-          <span className="theme-transition inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#E87932]/40 bg-[#E87932]/12 px-4 text-xs font-bold uppercase tracking-wider text-[#E87932] group-hover:bg-[#E87932] group-hover:text-white">
-            <span>Share Feedback</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </span>
-        </button>
-
-        {/* Option 3: Get 10% Off to Sign Up */}
+        {/* Option 2: Get 10% Off to Sign Up */}
         <button
           type="button"
           onClick={onOpenSubscribe}

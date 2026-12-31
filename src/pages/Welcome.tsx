@@ -1,14 +1,13 @@
-import { BookOpen, Gift, Star } from 'lucide-react'
+import { BookOpen, Gift } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import heroSpreadImg from '../assets/images/hero-spread.jpg'
-import { FeedbackModal } from '../components/FeedbackModal'
 import { SeoHead } from '../components/SeoHead'
 import { SubscribeModal } from '../components/SubscribeModal'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { WelcomeModal } from '../components/WelcomeModal'
 
-type WelcomeView = 'welcome' | 'feedback' | 'subscribe' | 'closed'
+type WelcomeView = 'welcome' | 'subscribe' | 'closed'
 
 function sanitizeTableParam(raw: string | null): string | null {
   if (!raw) return null
@@ -55,16 +54,7 @@ export function Welcome() {
           {view === 'welcome' && (
             <WelcomeModal
               tableNumber={tableNumber}
-              onOpenFeedback={() => setView('feedback')}
               onOpenSubscribe={() => setView('subscribe')}
-              onClose={() => setView('closed')}
-            />
-          )}
-
-          {view === 'feedback' && (
-            <FeedbackModal
-              tableNumber={tableNumber}
-              onBack={() => setView('welcome')}
               onClose={() => setView('closed')}
             />
           )}
@@ -98,14 +88,6 @@ export function Welcome() {
                   <BookOpen className="h-4 w-4" />
                   <span>Explore Digital Menu</span>
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setView('feedback')}
-                  className="theme-transition inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-subtle surface-card text-sm font-semibold text-primary-theme hover:border-[#E87932]/50 hover:text-[#E87932]"
-                >
-                  <Star className="h-4 w-4 text-[#E87932]" />
-                  <span>Share Feedback</span>
-                </button>
                 <button
                   type="button"
                   onClick={() => setView('subscribe')}
